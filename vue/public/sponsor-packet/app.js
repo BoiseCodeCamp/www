@@ -1,5 +1,5 @@
 // Update this each year — single source of truth for the sponsor packet date
-const BCC_EVENT_DATE = "Saturday, May 2, 2026";
+const BCC_EVENT_DATE = "Saturday, May 1, 2027";
 
 document.addEventListener('DOMContentLoaded', function () {
   var el = document.getElementById('event-date');

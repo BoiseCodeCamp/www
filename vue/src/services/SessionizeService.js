@@ -30,6 +30,12 @@ async function _fetchData() {
 
 export default class SessionizeService {
   static async loadData() {
+    // No key means the Sessionize feed isn't published yet: skip the fetch quietly
+    if (!APIKEY) {
+      AppState.loading = false;
+      AppState.error = null;
+      return;
+    }
     AppState.loading = true;
     AppState.error = null;
     

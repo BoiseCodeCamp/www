@@ -37,18 +37,19 @@ export default {
     },
     gcal() {
       const e = AppState.event
-      const x = AppState.event.dTime
-      let y = x.getFullYear()
-      let m = x.getMonth() + 1
-      if (m < 10) {
-        m = '0' + m.toString()
-      }
-      let d = x.getDate() + 1
-      if (d < 10) {
-        d = '0' + d.toString()
-      }
-      const dates = `${y}${m}${d}T143000Z%2F${y}${m}${d}T240000Z`
-      return `https://www.google.com/calendar/render?action=TEMPLATE&text=${e.name}+${y}&details=${e.snippet}.&location=${e.address}&dates=${dates}`;
+      // Calendar block matches the card above: 8:30 AM - 6:00 PM, relative to the 9:00 AM dTime start
+      const start = new Date(e.dTime.getTime() - 30 * 60 * 1000)
+      const end = new Date(e.dTime.getTime() + 9 * 60 * 60 * 1000)
+      // Google wants UTC as YYYYMMDDTHHMMSSZ
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: `${e.name} ${e.dTime.getFullYear()}`,
+        details: e.snippet,
+        location: e.address,
+        dates: `${fmt(start)}/${fmt(end)}`
+      })
+      return `https://www.google.com/calendar/render?${params}`;
     },
     directions() {
       return `https://www.google.com/maps/place/${AppState.event.address}`;
