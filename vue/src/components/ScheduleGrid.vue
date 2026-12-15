@@ -223,6 +223,13 @@
     </div>
   </div>
 
+  <div v-else-if="!loading" class="py-5 text-center text-muted card shadow-sm mt-5">
+    <div class="card-body py-5">
+      <i class="mdi mdi-calendar-clock fs-1 mb-3 d-block"></i>
+      <p class="fs-4">The schedule will be announced soon.</p>
+    </div>
+  </div>
+
   <div v-else class="py-5 text-center text-muted card shadow-sm mt-5">
     <div class="card-body py-5">
       <div class="spinner-border text-primary mb-3" role="status">
@@ -248,6 +255,7 @@ export default {
     const currentYear = computed(() => AppState.currentYear);
     const appLink = computed(() => AppState.appLink);
     const error = computed(() => AppState.error);
+    const loading = computed(() => AppState.loading);
 
     const getTimeValue = (str) => str ? new Date(str).getTime() : 0;
 
@@ -309,6 +317,7 @@ export default {
       currentYear,
       appLink,
       error,
+      loading,
       retry() {
         SessionizeService.clearCache();
       },

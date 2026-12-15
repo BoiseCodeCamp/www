@@ -5,17 +5,17 @@ import collage from './assets/img/codecamp-collage.png'
 
 // NOTE AppState is a reactive object to contain app level data
 export const AppState = reactive({
-  STORAGE_KEY: 'BOISECODECAMP26',
-  SESSIONIZE_KEY: 'wmofnr16',
-  cfs: 'https://sessionize.com/boise-code-camp-2026/',
-  register: 'https://www.eventbrite.com/e/copy-of-boise-code-camp-2026-tickets-1976644058589',
-  currentYear: "2026",
-  appLink: "https://boise-code-camp-2026.sessionize.com/",
+  STORAGE_KEY: 'BOISECODECAMP2027',
+  SESSIONIZE_KEY: '',
+  cfs: 'https://sessionize.com/bcc2027/',
+  register: '',
+  currentYear: '2027',
+  appLink: '',
   event: {
     name: "Boise CodeCamp",
-    date: "May 2",
-    fullDate: "Saturday, May 2, 2026",
-    dTime: new Date("2026-05-02 9:00"),
+    date: "May 1",
+    fullDate: "Saturday, May 1, 2027",
+    dTime: new Date("2027-05-01T09:00:00-06:00"), // Boise is MDT (UTC-6) in May
     location: "Boise, ID",
     venue: "CWI Pintail Building / ADA Campus",
     address: "1360 S. Eagle Flight Way, Boise, ID 83709",
@@ -58,13 +58,14 @@ Diversity drives innovation. Our community embraces individuals from all walks o
   ],
   keynote: {},
   sponsors: [
+
     {
       id: 'college-western-idaho',
       name: 'College Western Idaho',
       logo: '/img/sponsors/cwi-full-dark.svg',
       url: 'https://cwi.edu/'
     },
-    {
+/*     {
       id: 'idaho-technology-council',
       name: 'Idaho Technology Council',
       logo: '/img/sponsors/itc.avif',
@@ -81,7 +82,7 @@ Diversity drives innovation. Our community embraces individuals from all walks o
       name: 'In Time Tech',
       logo: '/img/sponsors/intimetech.svg',
       url: 'https://www.intimetec.com/'
-    },
+    }, */
     {
       id: 'shooting-trio',
       name: 'Shooting Trio',
